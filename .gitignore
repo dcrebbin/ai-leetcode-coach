@@ -13,6 +13,8 @@
 /.next/
 /out/
 
+# env
+.env
 # production
 /build
 
@@ -34,3 +36,9 @@ settings.json
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# tanstack start / vite
+/.output
+/dist
+/.tanstack
+/.nitro

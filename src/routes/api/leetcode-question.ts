@@ -1,4 +1,5 @@
-export async function POST(req: Request, res: Response) {
+import { createFileRoute } from "@tanstack/react-router";
+async function handlePost(req: Request) {
   const { question } = await req.json();
   const response = await fetch(`https://leetcode.com/graphql`, {
     method: "POST",
@@ -34,3 +35,11 @@ export async function POST(req: Request, res: Response) {
   };
   return new Response(JSON.stringify(transformedData));
 }
+
+export const Route = createFileRoute("/api/leetcode-question")({
+  server: {
+    handlers: {
+      POST: ({ request }) => handlePost(request),
+    },
+  },
+});
