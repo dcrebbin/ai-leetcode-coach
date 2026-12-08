@@ -1,5 +1,3 @@
-"use client";
-
 import { PlayIcon, PaperAirplaneIcon, ArrowPathIcon } from "@heroicons/react/20/solid";
 import { Editor } from "@monaco-editor/react";
 
@@ -15,7 +13,7 @@ export default function ChatPane(props: any) {
           }}
           ref={props?.input}
           placeholder="Type your message here"
-          className="bg-white ml-8 m-2 w-[100%] px-3 py-2  h-9 active:border-none text-black rounded-md drop-shadow-md border-black/40 border-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent
+          className="bg-white ml-8 m-2 w-[100%] px-3 py-2  h-9 active:border-none text-black rounded-md drop-shadow-md border-black/40 border-2 focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-transparent
     "
         ></input>
         {props.isLoading ? (

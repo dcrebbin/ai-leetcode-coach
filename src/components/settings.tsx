@@ -19,7 +19,7 @@ export default function Settings(props: any) {
   return (
     <div className="relative z-50" aria-labelledby="modal-title" aria-modal="true">
       <button
-        className="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity"
+        className="fixed inset-0 bg-gray-500/75 transition-opacity"
         onClick={() => {
           props.setSettingsOpen(false);
         }}
@@ -85,7 +85,7 @@ export default function Settings(props: any) {
                           value=""
                           className="sr-only peer"
                         ></input>
-                        <div className="mr-2 w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-blue-300 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600"></div>
+                        <div className="mr-2 w-11 h-6 bg-gray-200 peer-focus:outline-hidden peer-focus:ring-blue-300 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600"></div>
                       </div>
                     </div>
                     <div className="flex flex-row justify-between">
@@ -125,7 +125,7 @@ export default function Settings(props: any) {
                   <p>
                     We&apos;re <strong>open source!</strong> Find out more here
                   </p>
-                  <a target="_" href="https://github.com/dcrebbin/up-it-quest-next">
+                  <a target="_blank" rel="noopener noreferrer" href="https://github.com/dcrebbin/up-it-quest-next">
                     <MdiGithub className="w-8 h-8 hover:text-blue-600"></MdiGithub>
                   </a>
                 </div>
@@ -140,7 +140,7 @@ export default function Settings(props: any) {
                   props.setSettingsOpen(false);
                 }}
                 type="button"
-                className="font-sans text-md mt-3 inline-flex w-full justify-center rounded-md bg-white px-3 py-2 font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto "
+                className="font-sans text-md mt-3 inline-flex w-full justify-center rounded-md bg-white px-3 py-2 font-semibold text-gray-900 shadow-xs ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto "
               >
                 Cancel
               </button>

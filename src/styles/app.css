@@ -1,0 +1,20 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+@font-face {
+  font-family: "socake";
+  src: url("/fonts/socake.ttf") format("truetype");
+}
+
+@theme {
+  --font-sans: "socake", sans-serif;
+  --font-inter: "Inter Variable", sans-serif;
+}
+
+/* Tailwind v4 dropped the pointer cursor on buttons; keep the v3 behaviour. */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}

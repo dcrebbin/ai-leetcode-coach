@@ -1,10 +1,7 @@
-/* eslint-disable react-hooks/exhaustive-deps */
-"use client";
-
 import TutorInterviewPane from "../components/tutor-interview-pane";
 import UserInterviewPane from "../components/user-interview-pane";
 import { useEffect, useRef, useState } from "react";
-import FormData from "form-data";
+import { createFileRoute } from "@tanstack/react-router";
 
 import AppBar from "@/components/app-bar";
 import ChatPane from "@/components/chat-pane";
@@ -12,12 +9,13 @@ import Settings from "@/components/settings";
 import { PlayIcon } from "@heroicons/react/20/solid";
 import { ArrowPathIcon } from "@heroicons/react/16/solid";
 
-export interface MessageSchema {
-  role: "assistant" | "user" | "system" | "question";
-  content: string;
-}
+import type { MessageSchema } from "@/types";
 
-export default function Home() {
+export const Route = createFileRoute("/")({
+  component: Home,
+});
+
+function Home() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [isEmojiTalking, setIsEmojiTalking] = useState(false);
   const [question, setQuestion] = useState({ __html: "" });
@@ -155,7 +153,7 @@ int main() {
   async function whisperRequest(audioBlob: any) {
     setWhisperIsLoading(true);
     const audio = new File([audioBlob], "audio.wav");
-    const formData: any = new FormData();
+    const formData = new FormData();
     formData.append("file", audio);
     const request: any = await fetch("/api/speech-to-text", {
       method: "POST",
